@@ -261,6 +261,7 @@ public sealed class ScaffoldUiTests
             // The report export is a Pro feature of the private module. A build without it (the public one) says so and
             // writes nothing, even for a verified key; a build with it writes both files.
             var hasModule = File.Exists(Path.Combine(Path.GetDirectoryName(AppSession.AppPath())!, "Ambysto.Optimer.Pro.dll"));
+            AppSession.AssertModuleMatchesTree(hasModule);
             if (hasModule)
             {
                 Assert.IsTrue(
