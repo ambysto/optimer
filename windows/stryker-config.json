@@ -1,0 +1,20 @@
+{
+  "stryker-config": {
+    "project": "Ambysto.Optimer.Core.csproj",
+    "test-projects": [ "Ambysto.Optimer.Core.Tests.csproj" ],
+    "test-case-filter": "TestCategory!=Console&TestCategory!=Admin&TestCategory!=ProDebug",
+    "mutate": [
+      "**/Cleanup/Cleaner.cs",
+      "**/Cleanup/CleanupSession.cs",
+      "**/Cleanup/OptimerAllowedRootRule.cs",
+      "**/Cleanup/DuplicateInstallerScanner.cs",
+      "**/Monitor/AppQuitter.cs"
+    ],
+    "concurrency": 4,
+    "mutation-level": "Standard",
+    "coverage-analysis": "perTest",
+    "reporters": [ "json", "html", "cleartext" ],
+    "thresholds": { "high": 90, "low": 75, "break": 0 },
+    "additional-timeout": 20000
+  }
+}

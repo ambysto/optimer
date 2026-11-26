@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Ambysto.Optimer.Core/Ambysto.Optimer.Core.csproj" />
+    <Project Path="src/Ambysto.Optimer.App/Ambysto.Optimer.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Ambysto.Optimer.Core.Tests/Ambysto.Optimer.Core.Tests.csproj" />
+    <Project Path="tests/Ambysto.Optimer.UiTests/Ambysto.Optimer.UiTests.csproj" />
+  </Folder>
+</Solution>

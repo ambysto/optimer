@@ -1,0 +1,632 @@
+<Window
+    x:Class="Ambysto.Optimer.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Ambysto Optimer">
+    <Grid x:Name="RootGrid"
+          Background="#0B0B0C"
+          RequestedTheme="Dark"
+          AutomationProperties.AutomationId="MainWindowRoot"
+          AutomationProperties.Name="Ambysto Optimer">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="1" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <StackPanel Grid.Column="0"
+                    Background="#161618"
+                    Padding="16"
+                    Spacing="8"
+                    AutomationProperties.AutomationId="Sidebar"
+                    AutomationProperties.Name="Navigation Sidebar">
+            <TextBlock Text="AMBYSTO OPTIMER"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Foreground="#E8E8E6"
+                       AutomationProperties.AutomationId="BrandHeaderText" />
+            <TextBlock x:Name="SidebarEditionText"
+                       Text="Free Edition"
+                       FontSize="12"
+                       Foreground="#B0ADFF"
+                       Margin="0,0,0,12"
+                       AutomationProperties.AutomationId="SidebarEditionText" />
+
+            <Button x:Name="DashboardNavButton"
+                    Content="Monitor Dashboard"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
+                    Click="OnDashboardNavClick"
+                    AutomationProperties.AutomationId="DashboardNavButton"
+                    AutomationProperties.Name="Monitor Dashboard" />
+            <Button x:Name="CleanupNavButton"
+                    Content="Cleanup"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
+                    Click="OnCleanupNavClick"
+                    AutomationProperties.AutomationId="CleanupNavButton"
+                    AutomationProperties.Name="Cleanup" />
+            <Button x:Name="SettingsNavButton"
+                    Content="Settings"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
+                    Click="OnSettingsNavClick"
+                    AutomationProperties.AutomationId="SettingsNavButton"
+                    AutomationProperties.Name="Settings" />
+
+            <Border Height="1" Background="#222224" Margin="0,12,0,12" />
+
+            <Button x:Name="TogglePopoverButton"
+                    Content="Tray Popover"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
+                    Click="OnTogglePopoverClick"
+                    AutomationProperties.AutomationId="TogglePopoverButton"
+                    AutomationProperties.Name="Tray Popover" />
+            <Button x:Name="ToggleFloatingButton"
+                    Content="Floating Monitor"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
+                    Click="OnToggleFloatingClick"
+                    AutomationProperties.AutomationId="ToggleFloatingButton"
+                    AutomationProperties.Name="Floating Monitor" />
+
+            <Border Height="1" Background="#222224" Margin="0,12,0,12" />
+
+            <Button x:Name="AboutNavButton"
+                    Content="About"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
+                    Click="OnAboutNavClick"
+                    AutomationProperties.AutomationId="AboutNavButton"
+                    AutomationProperties.Name="About" />
+            <Button x:Name="BuyCoffeeNavButton"
+                    Content="☕ Buy me a coffee"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
+                    Click="OnBuyCoffeeClick"
+                    AutomationProperties.AutomationId="BuyCoffeeNavButton"
+                    AutomationProperties.Name="Buy me a coffee" />
+
+            <TextBlock x:Name="TrayTooltipPreviewText"
+                       Text="Ambysto Optimer"
+                       FontSize="11"
+                       Foreground="#8A8A8C"
+                       TextWrapping="Wrap"
+                       Margin="0,12,0,0"
+                       AutomationProperties.AutomationId="TrayTooltipPreviewText" />
+        </StackPanel>
+
+        <Border Grid.Column="1" Background="#222224" />
+
+        <!-- Content Area -->
+        <Grid Grid.Column="2" Padding="24">
+            <!-- VIEW 1: MONITOR DASHBOARD -->
+            <ScrollViewer x:Name="DashboardView"
+                          Visibility="Visible"
+                          AutomationProperties.AutomationId="DashboardView"
+                          AutomationProperties.Name="Monitor Dashboard">
+                <StackPanel Spacing="16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Monitor Dashboard"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="#E8E8E6"
+                                   AutomationProperties.AutomationId="DashboardTitleText" />
+                        <Button Grid.Column="1"
+                                x:Name="RefreshMonitorButton"
+                                Content="Refresh Now"
+                                Click="OnRefreshMonitorClick"
+                                AutomationProperties.AutomationId="RefreshMonitorButton"
+                                AutomationProperties.Name="Refresh Now" />
+                    </Grid>
+
+                    <!-- 4 Health Chips -->
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="#101011" BorderBrush="#222224" BorderThickness="1" CornerRadius="6" Padding="10,6">
+                            <TextBlock x:Name="HealthChipMemory" Text="Memory: Normal" Foreground="#E8E8E6" FontSize="12" AutomationProperties.AutomationId="HealthChipMemory" />
+                        </Border>
+                        <Border Grid.Column="1" Background="#101011" BorderBrush="#222224" BorderThickness="1" CornerRadius="6" Padding="10,6">
+                            <TextBlock x:Name="HealthChipCpu" Text="CPU: Normal" Foreground="#E8E8E6" FontSize="12" AutomationProperties.AutomationId="HealthChipCpu" />
+                        </Border>
+                        <Border Grid.Column="2" Background="#101011" BorderBrush="#222224" BorderThickness="1" CornerRadius="6" Padding="10,6">
+                            <TextBlock x:Name="HealthChipDisk" Text="Disk: Normal" Foreground="#E8E8E6" FontSize="12" AutomationProperties.AutomationId="HealthChipDisk" />
+                        </Border>
+                        <Border Grid.Column="3" Background="#101011" BorderBrush="#222224" BorderThickness="1" CornerRadius="6" Padding="10,6">
+                            <TextBlock x:Name="HealthChipActivity" Text="Activity: Normal" Foreground="#E8E8E6" FontSize="12" AutomationProperties.AutomationId="HealthChipActivity" />
+                        </Border>
+                    </Grid>
+
+                    <!-- 4 Live Metric Cards -->
+                    <Grid ColumnSpacing="12" RowSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Grid.Column="0" Background="#101011" BorderBrush="#B0ADFF" BorderThickness="0,2,0,0" CornerRadius="6" Padding="14,10">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="MEMORY" FontSize="11" Foreground="#8A8A8C" />
+                                <TextBlock x:Name="MemoryCardValue" Text="--" FontSize="18" FontWeight="SemiBold" Foreground="#E8E8E6" AutomationProperties.AutomationId="MemoryCardValue" />
+                                <TextBlock x:Name="MemoryCardDetail" Text="--" FontSize="12" Foreground="#8A8A8C" TextWrapping="Wrap" AutomationProperties.AutomationId="MemoryCardDetail" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="0" Grid.Column="1" Background="#101011" BorderBrush="#B0ADFF" BorderThickness="0,2,0,0" CornerRadius="6" Padding="14,10">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="CPU" FontSize="11" Foreground="#8A8A8C" />
+                                <TextBlock x:Name="CpuCardValue" Text="--" FontSize="18" FontWeight="SemiBold" Foreground="#E8E8E6" AutomationProperties.AutomationId="CpuCardValue" />
+                                <TextBlock x:Name="CpuCardDetail" Text="--" FontSize="12" Foreground="#8A8A8C" TextWrapping="Wrap" AutomationProperties.AutomationId="CpuCardDetail" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="0" Background="#101011" BorderBrush="#B0ADFF" BorderThickness="0,2,0,0" CornerRadius="6" Padding="14,10">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="SYSTEM VOLUME DISK" FontSize="11" Foreground="#8A8A8C" />
+                                <TextBlock x:Name="DiskCardValue" Text="--" FontSize="18" FontWeight="SemiBold" Foreground="#E8E8E6" AutomationProperties.AutomationId="DiskCardValue" />
+                                <TextBlock x:Name="DiskCardDetail" Text="--" FontSize="12" Foreground="#8A8A8C" TextWrapping="Wrap" AutomationProperties.AutomationId="DiskCardDetail" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="1" Background="#101011" BorderBrush="#B0ADFF" BorderThickness="0,2,0,0" CornerRadius="6" Padding="14,10">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="NETWORK &amp; UPTIME" FontSize="11" Foreground="#8A8A8C" />
+                                <TextBlock x:Name="ActivityCardValue" Text="--" FontSize="18" FontWeight="SemiBold" Foreground="#E8E8E6" AutomationProperties.AutomationId="ActivityCardValue" />
+                                <TextBlock x:Name="ActivityCardDetail" Text="--" FontSize="12" Foreground="#8A8A8C" TextWrapping="Wrap" AutomationProperties.AutomationId="ActivityCardDetail" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <TextBlock x:Name="DashboardStatusText"
+                               Text="Live system metrics active."
+                               FontSize="12"
+                               Foreground="#8A8A8C"
+                               AutomationProperties.AutomationId="DashboardStatusText" />
+
+                    <!-- Inline Quit Confirmation Panel -->
+                    <Border x:Name="QuitConfirmationPanel"
+                            Visibility="Collapsed"
+                            Background="#161618"
+                            BorderBrush="#B0ADFF"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="12"
+                            AutomationProperties.AutomationId="QuitConfirmationPanel">
+                        <StackPanel Spacing="8">
+                            <TextBlock x:Name="QuitConfirmationText"
+                                       Text="Quit application?"
+                                       FontSize="13"
+                                       Foreground="#E8E8E6"
+                                       TextWrapping="Wrap"
+                                       AutomationProperties.AutomationId="QuitConfirmationText" />
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Button x:Name="ConfirmQuitButton"
+                                        Content="Quit Application"
+                                        Click="OnConfirmQuitClick"
+                                        AutomationProperties.AutomationId="ConfirmQuitButton"
+                                        AutomationProperties.Name="Quit Application" />
+                                <Button x:Name="CancelQuitButton"
+                                        Content="Cancel"
+                                        Click="OnCancelQuitClick"
+                                        AutomationProperties.AutomationId="CancelQuitButton"
+                                        AutomationProperties.Name="Cancel" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Top Processes -->
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Background="#101011" BorderBrush="#222224" BorderThickness="1" CornerRadius="6" Padding="14">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="TOP MEMORY CONSUMERS" FontSize="12" Foreground="#B0ADFF" />
+                                <StackPanel x:Name="TopMemoryList" Spacing="6" AutomationProperties.AutomationId="TopMemoryList" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Background="#101011" BorderBrush="#222224" BorderThickness="1" CornerRadius="6" Padding="14">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="TOP CPU CONSUMERS" FontSize="12" Foreground="#B0ADFF" />
+                                <StackPanel x:Name="TopCpuList" Spacing="6" AutomationProperties.AutomationId="TopCpuList" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- VIEW 2: CLEANUP (3-Step Flow: 1. Measure -> 2. Select -> 3. Clean) -->
+            <ScrollViewer x:Name="CleanupView"
+                          Visibility="Collapsed"
+                          AutomationProperties.AutomationId="CleanupView"
+                          AutomationProperties.Name="Cleanup">
+                <StackPanel Spacing="16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Safe Cleanup · 1. Measure → 2. Select → 3. Clean"
+                                       FontSize="20"
+                                       FontWeight="SemiBold"
+                                       Foreground="#E8E8E6"
+                                       AutomationProperties.AutomationId="CleanupTitleText" />
+                            <TextBlock x:Name="CleanupDiskSummaryText"
+                                       Text="Press Measure Disk &amp; Caches to inspect safe regenerable caches and approval items."
+                                       FontSize="12"
+                                       Foreground="#8A8A8C"
+                                       AutomationProperties.AutomationId="CleanupDiskSummaryText" />
+                        </StackPanel>
+                        <Button Grid.Column="1"
+                                x:Name="MeasureNowButton"
+                                Content="1. Measure Disk &amp; Caches"
+                                Click="OnMeasureNowClick"
+                                AutomationProperties.AutomationId="MeasureNowButton"
+                                AutomationProperties.Name="1. Measure Disk &amp; Caches" />
+                    </Grid>
+
+                    <!-- Largest Home Folders -> Hand-off to Ambysto Lean -->
+                    <Border Background="#101011" BorderBrush="#222224" BorderThickness="1" CornerRadius="6" Padding="14">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="LARGEST HOME FOLDERS · EXPLORE IN AMBYSTO LEAN" FontSize="12" Foreground="#B0ADFF" />
+                            <TextBlock x:Name="LeanHandOffStatusText"
+                                       Text="Deep disk exploration and folder treemaps are handled by Ambysto Lean."
+                                       FontSize="12"
+                                       Foreground="#8A8A8C"
+                                       AutomationProperties.AutomationId="LeanHandOffStatusText" />
+                            <StackPanel x:Name="LargestFoldersList" Spacing="6" AutomationProperties.AutomationId="LargestFoldersList" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Step 2: Select Candidates -->
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Background="#101011" BorderBrush="#222224" BorderThickness="1" CornerRadius="6" Padding="14">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="2A. REGENERABLE CACHES (PRE-SELECTED)" FontSize="12" Foreground="#B0ADFF" />
+                                <StackPanel x:Name="RegenerableCandidatesList" Spacing="6" AutomationProperties.AutomationId="RegenerableCandidatesList" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Background="#101011" BorderBrush="#222224" BorderThickness="1" CornerRadius="6" Padding="14">
+                            <StackPanel Spacing="8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="2B. PERSONAL / APPROVAL REQUIRED (OPT-IN)" FontSize="12" VerticalAlignment="Center" Foreground="#B0ADFF" />
+                                    <Button Grid.Column="1"
+                                            x:Name="ScanPersonalButton"
+                                            Content="2. Scan Personal Items"
+                                            FontSize="11"
+                                            Padding="8,2,8,2"
+                                            Click="OnScanPersonalClick"
+                                            AutomationProperties.AutomationId="ScanPersonalButton"
+                                            AutomationProperties.Name="2. Scan Personal Items" />
+                                </Grid>
+                                <StackPanel x:Name="PersonalCandidatesList" Spacing="6" AutomationProperties.AutomationId="PersonalCandidatesList" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Step 3: Clean & Mode Selection -->
+                    <Border Background="#101011" BorderBrush="#222224" BorderThickness="1" CornerRadius="6" Padding="14">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="3. CLEAN MODE &amp; CONFIRMATION" FontSize="12" Foreground="#B0ADFF" />
+                            <TextBlock x:Name="SelectedCleanupBytesText"
+                                       Text="Selected: 0 B (0 items)"
+                                       FontSize="14"
+                                       Foreground="#E8E8E6"
+                                       AutomationProperties.AutomationId="SelectedCleanupBytesText" />
+
+                            <StackPanel Orientation="Horizontal" Spacing="16">
+                                <RadioButton x:Name="RecycleBinModeRadio"
+                                             Content="Move to Recycle Bin (Default)"
+                                             GroupName="DeleteModeGroup"
+                                             Checked="OnDeleteModeChanged"
+                                             AutomationProperties.AutomationId="RecycleBinModeRadio"
+                                             AutomationProperties.Name="Move to Recycle Bin (Default)" />
+                                <RadioButton x:Name="PermanentDeleteModeRadio"
+                                             Content="Delete permanently"
+                                             GroupName="DeleteModeGroup"
+                                             Checked="OnDeleteModeChanged"
+                                             AutomationProperties.AutomationId="PermanentDeleteModeRadio"
+                                             AutomationProperties.Name="Delete permanently" />
+                            </StackPanel>
+
+                            <Button x:Name="ReviewCleanButton"
+                                    Content="Review &amp; Clean…"
+                                    Click="OnReviewCleanClick"
+                                    AutomationProperties.AutomationId="ReviewCleanButton"
+                                    AutomationProperties.Name="Review &amp; Clean…" />
+
+                            <!-- Inline Confirmation Panel -->
+                            <Border x:Name="CleanConfirmationPanel"
+                                    Visibility="Collapsed"
+                                    Background="#161618"
+                                    BorderBrush="#B0ADFF"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="12"
+                                    AutomationProperties.AutomationId="CleanConfirmationPanel">
+                                <StackPanel Spacing="8">
+                                    <TextBlock x:Name="CleanConfirmationText"
+                                               Text="Confirm cleanup?"
+                                               FontSize="13"
+                                               Foreground="#E8E8E6"
+                                               TextWrapping="Wrap"
+                                               AutomationProperties.AutomationId="CleanConfirmationText" />
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <Button x:Name="ConfirmCleanButton"
+                                                Content="Confirm Clean Now"
+                                                Click="OnConfirmCleanClick"
+                                                AutomationProperties.AutomationId="ConfirmCleanButton"
+                                                AutomationProperties.Name="Confirm Clean Now" />
+                                        <Button x:Name="CancelCleanButton"
+                                                Content="Cancel"
+                                                Click="OnCancelCleanClick"
+                                                AutomationProperties.AutomationId="CancelCleanButton"
+                                                AutomationProperties.Name="Cancel" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Cleanup Report Panel -->
+                    <Border x:Name="CleanupReportPanel"
+                            Visibility="Collapsed"
+                            Background="#101011"
+                            BorderBrush="#222224"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="14"
+                            AutomationProperties.AutomationId="CleanupReportPanel">
+                        <StackPanel Spacing="10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="CLEANUP REPORT" FontSize="12" Foreground="#B0ADFF" />
+                                <Button Grid.Column="1"
+                                        x:Name="ExportReportButton"
+                                        Content="Export Report (JSON &amp; TXT)"
+                                        Click="OnExportReportClick"
+                                        AutomationProperties.AutomationId="ExportReportButton"
+                                        AutomationProperties.Name="Export Report (JSON &amp; TXT)" />
+                            </Grid>
+                            <TextBlock x:Name="CleanupReportSummaryText"
+                                       Text="--"
+                                       FontSize="13"
+                                       Foreground="#E8E8E6"
+                                       TextWrapping="Wrap"
+                                       AutomationProperties.AutomationId="CleanupReportSummaryText" />
+                            <TextBlock x:Name="ExportReportStatusText"
+                                       Text=""
+                                       FontSize="12"
+                                       Foreground="#8A8A8C"
+                                       TextWrapping="Wrap"
+                                       AutomationProperties.AutomationId="ExportReportStatusText" />
+                            <StackPanel x:Name="CleanupReportItemsList" Spacing="4" AutomationProperties.AutomationId="CleanupReportItemsList" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- VIEW 3: SETTINGS -->
+            <ScrollViewer x:Name="SettingsView"
+                          Visibility="Collapsed"
+                          AutomationProperties.AutomationId="SettingsView"
+                          AutomationProperties.Name="Settings">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="Settings"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Foreground="#E8E8E6"
+                               AutomationProperties.AutomationId="SettingsTitleText" />
+
+                    <!-- Monitor & Tray Preferences -->
+                    <Border Background="#101011" BorderBrush="#222224" BorderThickness="1" CornerRadius="6" Padding="14">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="MONITOR &amp; TRAY PREFERENCES" FontSize="12" Foreground="#B0ADFF" />
+
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <TextBlock Text="Tray Display Mode:" VerticalAlignment="Center" FontSize="13" Foreground="#E8E8E6" />
+                                <Button x:Name="TrayModeCycleButton"
+                                        Content="IconOnly"
+                                        Click="OnTrayModeCycleClick"
+                                        AutomationProperties.AutomationId="TrayModeCycleButton"
+                                        AutomationProperties.Name="Tray Display Mode" />
+                            </StackPanel>
+
+                            <CheckBox x:Name="FloatingMonitorToggle"
+                                      Content="Show Topmost Floating Monitor"
+                                      Checked="OnFloatingToggleChanged"
+                                      Unchecked="OnFloatingToggleChanged"
+                                      AutomationProperties.AutomationId="FloatingMonitorToggle"
+                                      AutomationProperties.Name="Show Topmost Floating Monitor" />
+
+                            <CheckBox x:Name="BackgroundAlertsToggle"
+                                      Content="Enable Background Sustained High Usage Alerts (Pro)"
+                                      Checked="OnBackgroundAlertsToggleChanged"
+                                      Unchecked="OnBackgroundAlertsToggleChanged"
+                                      AutomationProperties.AutomationId="BackgroundAlertsToggle"
+                                      AutomationProperties.Name="Enable Background Sustained High Usage Alerts" />
+
+                            <CheckBox x:Name="LaunchAtLoginToggle"
+                                      Content="Launch Ambysto Optimer at Windows Login"
+                                      Checked="OnLaunchAtLoginToggleChanged"
+                                      Unchecked="OnLaunchAtLoginToggleChanged"
+                                      AutomationProperties.AutomationId="LaunchAtLoginToggle"
+                                      AutomationProperties.Name="Launch Ambysto Optimer at Windows Login" />
+
+                            <TextBlock x:Name="GlobalHotkeyText"
+                                       Text="Global Floating Monitor Shortcut: Ctrl+Alt+M"
+                                       FontSize="12"
+                                       Foreground="#8A8A8C"
+                                       AutomationProperties.AutomationId="GlobalHotkeyText" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- VIEW 4: ABOUT & LICENSE -->
+            <ScrollViewer x:Name="AboutView"
+                          Visibility="Collapsed"
+                          AutomationProperties.AutomationId="AboutView"
+                          AutomationProperties.Name="About">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="About Ambysto Optimer"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Foreground="#E8E8E6"
+                               AutomationProperties.AutomationId="AboutTitleText" />
+
+                    <!-- App Info, Developer, Website & Updates Card -->
+                    <Border Background="#101011" BorderBrush="#222224" BorderThickness="1" CornerRadius="6" Padding="16">
+                        <StackPanel Spacing="14">
+                            <StackPanel Orientation="Horizontal" Spacing="16">
+                                <Border Width="56" Height="56" CornerRadius="12" Background="#161618" BorderBrush="#222224" BorderThickness="1" VerticalAlignment="Top">
+                                    <Image x:Name="AboutLogoImage"
+                                           Width="48"
+                                           Height="48"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           AutomationProperties.AutomationId="AboutLogoImage"
+                                           AutomationProperties.Name="Ambysto Optimer Logo" />
+                                </Border>
+                                <StackPanel Spacing="4" VerticalAlignment="Center">
+                                    <TextBlock Text="Ambysto Optimer"
+                                               FontSize="18"
+                                               FontWeight="SemiBold"
+                                               Foreground="#E8E8E6"
+                                               AutomationProperties.AutomationId="AboutAppNameText" />
+                                    <TextBlock x:Name="CurrentVersionText"
+                                               Text="Ambysto Optimer v0.1.1 (Windows 11 x64)"
+                                               FontSize="13"
+                                               Foreground="#B0ADFF"
+                                               AutomationProperties.AutomationId="CurrentVersionText" />
+                                    <TextBlock x:Name="AboutDeveloperText"
+                                               Text="Developed by Ambysto · Measure first, change safely, always reversible."
+                                               FontSize="12"
+                                               Foreground="#8A8A8C"
+                                               TextWrapping="Wrap"
+                                               AutomationProperties.AutomationId="AboutDeveloperText" />
+                                    <TextBlock x:Name="AboutWebsiteText"
+                                               Text="Website: https://optimer.ambysto.com"
+                                               FontSize="12"
+                                               Foreground="#8A8A8C"
+                                               AutomationProperties.AutomationId="AboutWebsiteText" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Button x:Name="OpenWebsiteButton"
+                                        Content="Website (optimer.ambysto.com)"
+                                        Click="OnOpenWebsiteClick"
+                                        AutomationProperties.AutomationId="OpenWebsiteButton"
+                                        AutomationProperties.Name="Website" />
+                                <Button x:Name="StarOnGitHubButton"
+                                        Click="OnStarOnGitHubClick"
+                                        AutomationProperties.AutomationId="StarOnGitHubButton"
+                                        AutomationProperties.Name="Star us on GitHub">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <!-- GitHub mark (Octicons mark-github, MIT): decorative; the button's name is its text. -->
+                                        <Viewbox Width="16" Height="16" VerticalAlignment="Center">
+                                            <Path Width="16" Height="16" Fill="{ThemeResource TextFillColorPrimaryBrush}"
+                                                  Data="M8,0 C3.58,0 0,3.58 0,8 C0,11.54 2.29,14.53 5.47,15.59 C5.87,15.66 6.02,15.42 6.02,15.21 C6.02,15.02 6.01,14.39 6.01,13.72 C4,14.09 3.48,13.23 3.32,12.78 C3.23,12.55 2.84,11.84 2.5,11.65 C2.22,11.5 1.82,11.13 2.49,11.12 C3.12,11.11 3.57,11.7 3.72,11.94 C4.44,13.15 5.59,12.81 6.05,12.6 C6.12,12.08 6.33,11.73 6.56,11.53 C4.78,11.33 2.92,10.64 2.92,7.58 C2.92,6.71 3.23,5.99 3.74,5.43 C3.66,5.23 3.38,4.41 3.82,3.31 C3.82,3.31 4.49,3.1 6.02,4.13 C6.66,3.95 7.34,3.86 8.02,3.86 C8.7,3.86 9.38,3.95 10.02,4.13 C11.55,3.09 12.22,3.31 12.22,3.31 C12.66,4.41 12.38,5.23 12.3,5.43 C12.81,5.99 13.12,6.7 13.12,7.58 C13.12,10.66 11.25,11.33 9.47,11.53 C9.76,11.78 10.01,12.26 10.01,13.01 C10.01,14.08 10,14.94 10,15.21 C10,15.42 10.15,15.67 10.55,15.59 C13.71,14.53 16,11.53 16,8 C16,3.58 12.42,0 8,0 Z" />
+                                        </Viewbox>
+                                        <TextBlock Text="Star us on GitHub" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="CheckForUpdatesButton"
+                                        Content="Check for Updates…"
+                                        Click="OnCheckForUpdatesClick"
+                                        AutomationProperties.AutomationId="CheckForUpdatesButton"
+                                        AutomationProperties.Name="Check for Updates…" />
+                                <Button x:Name="AboutBuyCoffeeButton"
+                                        Content="☕ Buy me a coffee"
+                                        Click="OnBuyCoffeeClick"
+                                        AutomationProperties.AutomationId="AboutBuyCoffeeButton"
+                                        AutomationProperties.Name="Buy me a coffee" />
+                            </StackPanel>
+
+                            <TextBlock x:Name="UpdateStatusText"
+                                       Text="Updates are checked only when you click Check for Updates."
+                                       FontSize="12"
+                                       Foreground="#8A8A8C"
+                                       TextWrapping="Wrap"
+                                       AutomationProperties.AutomationId="UpdateStatusText" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- License Card -->
+                    <Border Background="#101011" BorderBrush="#222224" BorderThickness="1" CornerRadius="6" Padding="14">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="AMBYSTO OPTIMER LICENSE" FontSize="12" Foreground="#B0ADFF" />
+                            <TextBlock x:Name="EditionStatusText"
+                                       Text="Free Edition"
+                                       FontSize="15"
+                                       FontWeight="SemiBold"
+                                       Foreground="#E8E8E6"
+                                       AutomationProperties.AutomationId="EditionStatusText" />
+                            <TextBlock x:Name="LicenseStatusText"
+                                       Text="Core monitoring and safe cleanup are free forever. Activate Pro for Floating Monitor, Tray Display Modes, Background Alerts, Launch at Login, and Report Export."
+                                       FontSize="12"
+                                       Foreground="#8A8A8C"
+                                       TextWrapping="Wrap"
+                                       AutomationProperties.AutomationId="LicenseStatusText" />
+                            <TextBox x:Name="LicenseKeyTextBox"
+                                     PlaceholderText="AMBYSTO-OPTIMER-..."
+                                     AutomationProperties.AutomationId="LicenseKeyTextBox"
+                                     AutomationProperties.Name="License Key Input" />
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Button x:Name="ActivateLicenseButton"
+                                        Content="Activate License"
+                                        Click="OnActivateLicenseClick"
+                                        AutomationProperties.AutomationId="ActivateLicenseButton"
+                                        AutomationProperties.Name="Activate License" />
+                                <Button x:Name="DeactivateLicenseButton"
+                                        Content="Deactivate License"
+                                        Click="OnDeactivateLicenseClick"
+                                        AutomationProperties.AutomationId="DeactivateLicenseButton"
+                                        AutomationProperties.Name="Deactivate License" />
+                                <Button x:Name="BuyProButton"
+                                        Content="Buy Pro Online"
+                                        Visibility="Collapsed"
+                                        Click="OnBuyProClick"
+                                        AutomationProperties.AutomationId="BuyProButton"
+                                        AutomationProperties.Name="Buy Pro Online" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

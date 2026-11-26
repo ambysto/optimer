@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Ambysto Optimer Core for Windows: no UI, pure C# + Win32 P/Invoke + Ambysto Kit 0.3.0. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.26100.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.26100.0</SupportedOSPlatformVersion>
+    <AssemblyName>Ambysto.Optimer.Core</AssemblyName>
+    <RootNamespace>Ambysto.Optimer.Core</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Ambysto.Kit.License" Version="0.3.0" />
+    <PackageReference Include="Ambysto.Kit.Safety" Version="0.3.0" />
+    <PackageReference Include="Ambysto.Kit.Process" Version="0.3.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Ambysto.Optimer.Core.Tests" />
+    <InternalsVisibleTo Include="AmbystoOptimer" />
+  </ItemGroup>
+</Project>
